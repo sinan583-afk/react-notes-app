@@ -108,6 +108,7 @@ function NoteCard({
           </>
         ) : (
           <>
+            {/* Pin Button */}
             <button
               onClick={onPin}
               title={isPinned ? "Unpin note" : "Pin note"}
@@ -122,16 +123,22 @@ function NoteCard({
               {isPinned ? "Unpin" : "Pin"}
             </button>
 
+            {/* Archive Button */}
             <button
               onClick={onArchive}
               title={isArchived ? "Unarchive note" : "Archive note"}
               aria-label={isArchived ? "Unarchive note" : "Archive note"}
-              className="flex items-center gap-2 rounded-lg border border-white/10 px-3 py-2 text-xs font-medium text-gray-400 transition hover:border-yellow-500/30 hover:text-yellow-400"
+              className={`flex items-center gap-2 rounded-lg border px-3 py-2 text-xs font-medium transition ${
+                isArchived
+                  ? "border-yellow-500/30 bg-yellow-500/10 text-yellow-400"
+                  : "border-white/10 text-gray-400 hover:border-yellow-500/30 hover:text-yellow-400"
+              }`}
             >
               <Archive size={15} />
               {isArchived ? "Unarchive" : "Archive"}
             </button>
 
+            {/* Edit Button */}
             <button
               onClick={onEdit}
               title="Edit note"
@@ -142,6 +149,7 @@ function NoteCard({
               Edit
             </button>
 
+            {/* Delete Button */}
             <button
               onClick={onDelete}
               title="Move to trash"

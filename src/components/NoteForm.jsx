@@ -27,7 +27,6 @@ function NoteForm({ onClose, onSave, editingNote, notes }) {
     editingNote?.color || "#151515"
   );
 
-
   const [isSaving, setIsSaving] = useState(false);
 
   const colors = [
@@ -35,10 +34,16 @@ function NoteForm({ onClose, onSave, editingNote, notes }) {
     "#27200D",
     "#14283D",
     "#183329",
-    "#38213D"
+    "#38213D",
+    "#3D2B21",
+    "#3D2121",
+    "#3D1F2B",
+    "#1F2B3D",
+    "#2B3D1F"
   ];
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
+
     e.preventDefault();
 
     const plainText = content
@@ -53,8 +58,8 @@ function NoteForm({ onClose, onSave, editingNote, notes }) {
 
     const isDuplicate = notes.some((note) => {
       return (
-        note.title.toLowerCase() === title.trim().toLowerCase() &&
-        note.content.toLowerCase() === content.trim().toLowerCase() &&
+        (note.title || "").toLowerCase() === title.trim().toLowerCase() &&
+        (note.content || "").toLowerCase() === content.trim().toLowerCase() &&
         note.id !== editingNote?.id
       );
     });
@@ -65,7 +70,6 @@ function NoteForm({ onClose, onSave, editingNote, notes }) {
     }
 
     const noteData = {
-      id: editingNote ? editingNote.id : Date.now(),
 
       title: title.trim(),
 
@@ -96,9 +100,23 @@ function NoteForm({ onClose, onSave, editingNote, notes }) {
 
     setIsSaving(true);
 
-setTimeout(() => {
-  onSave(noteData);
-}, 300);
+    try {
+
+      const success = await onSave(noteData);
+
+      if (success) {
+        // App handles closing the form after successful save
+      }
+
+    } catch (error) {
+
+      console.error("Failed to save note:", error);
+
+    } finally {
+
+      setIsSaving(false);
+
+    }
   }
 
   return (
@@ -248,24 +266,24 @@ setTimeout(() => {
         <button
           type="button"
           onClick={onClose}
-          className="flex w-full items-center justify-center gap-2 rounded-xl border border-white/10 px-5 py-3 text-sm font-medium text-gray-400 transition hover:border-white/20 hover:bg-white/5 hover:text-white sm:w-auto"
+          disabled={isSaving}
+          className="flex w-full items-center justify-center gap-2 rounded-xl border border-white/10 px-5 py-3 text-sm font-medium text-gray-400 transition hover:border-white/20 hover:bg-white/5 hover:text-white disabled:opacity-50 sm:w-auto"
         >
           Cancel
         </button>
 
         <button
-  type="submit"
-  disabled={isSaving}
-  className="flex w-full items-center justify-center gap-2 rounded-xl bg-yellow-400 px-6 py-3 text-sm font-bold text-black shadow-lg shadow-yellow-500/10 transition hover:bg-yellow-300 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
->
-  <Save size={17} />
-
-  {isSaving
-    ? "Saving..."
-    : editingNote
-      ? "Update Note"
-      : "Save Note"}
-</button>
+          type="submit"
+          disabled={isSaving}
+          className="flex w-full items-center justify-center gap-2 rounded-xl bg-yellow-500 px-5 py-3 text-sm font-semibold text-black transition hover:bg-yellow-400 disabled:opacity-50 sm:w-auto"
+        >
+          <Save size={17} />
+          {isSaving
+           ? "Saving..."
+           : editingNote
+            ? "Update Note"
+            : "Save Note"}
+        </button>
 
       </div>
 

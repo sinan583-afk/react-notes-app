@@ -3,7 +3,8 @@ import {
   NotebookPen,
   Pin,
   Archive,
-  Trash2
+  Trash2,
+  Plus
 } from "lucide-react";
 
 function EmptyState({ activeTab, onNewNote }) {
@@ -52,9 +53,10 @@ function EmptyState({ activeTab, onNewNote }) {
       {activeTab === "all" && (
         <button
           onClick={onNewNote}
-          className="rounded-lg bg-yellow-500 px-5 py-2.5 font-semibold text-black transition hover:bg-yellow-400"
+          className="flex items-center justify-center gap-2 rounded-xl bg-yellow-400 px-5 py-3 text-sm font-semibold text-black shadow-lg shadow-yellow-500/10 transition-all duration-300 hover:-translate-y-0.5 hover:bg-yellow-300 hover:shadow-yellow-500/20 active:translate-y-0"
         >
-          + Create Your First Note
+          <Plus size={19} strokeWidth={2.5} />
+          Create Your First Note
         </button>
       )}
 

@@ -1,0 +1,96 @@
+{
+  "notes": [
+    {
+      "id": "1",
+      "title": "Learn React",
+      "content": "<p>Study React fundamentals, JSX, components, props, state and hooks.</p>",
+      "category": "Learning",
+      "isArchived": false,
+      "isPinned": true,
+      "isDeleted": false,
+      "color": "#14283D",
+      "date": "2026-11-20T09:00:00.000Z",
+      "createdAt": "2026-11-20T09:00:00.000Z",
+      "updatedAt": "2026-11-26T06:53:14.581Z"
+    },
+    {
+      "id": "2",
+      "title": "JavaScript Revision",
+      "content": "<p>Revise promises, async/await, closures, array methods and the event loop.</p>",
+      "category": "Learning",
+      "isArchived": false,
+      "isPinned": false,
+      "isDeleted": false,
+      "color": "#3D1F2B",
+      "date": "2026-11-21T10:00:00.000Z",
+      "createdAt": "2026-11-21T10:00:00.000Z",
+      "updatedAt": "2026-11-26T06:54:06.163Z"
+    },
+    {
+      "id": "3",
+      "title": "Project Ideas",
+      "content": "<p>Build a weather dashboard, task manager and personal portfolio website.</p>",
+      "category": "Projects",
+      "isArchived": false,
+      "isPinned": false,
+      "isDeleted": false,
+      "color": "#3D2B21",
+      "date": "2026-11-22T08:30:00.000Z",
+      "createdAt": "2026-11-22T08:30:00.000Z",
+      "updatedAt": "2026-11-26T06:53:42.646Z"
+    },
+    {
+      "id": "4",
+      "title": "Daily Tasks",
+      "content": "<p><ul><li>Practice JavaScript</li><li>Study React</li><li>Work on Notes App</li><li>Review today's concepts</li></ul></p>",
+      "category": "Personal",
+      "isArchived": false,
+      "isPinned": false,
+      "isDeleted": false,
+      "color": "#38213D",
+      "date": "2026-11-23T07:00:00.000Z",
+      "createdAt": "2026-11-23T07:00:00.000Z",
+      "updatedAt": "2026-11-26T06:53:32.747Z"
+    },
+    {
+      "id": "5",
+      "title": "Frontend Interview Preparation",
+      "content": "<p>Prepare simple explanations for HTML, CSS, JavaScript, React, hooks and API integration.</p>",
+      "category": "Study",
+      "isArchived": false,
+      "isPinned": true,
+      "isDeleted": false,
+      "color": "#27200D",
+      "date": "2026-11-24T11:00:00.000Z",
+      "createdAt": "2026-11-24T11:00:00.000Z",
+      "updatedAt": "2026-11-26T06:52:58.847Z"
+    },
+    {
+      "id": "6",
+      "title": "Useful React Concepts",
+      "content": "<p>Context API helps share state across components. useEffect handles side effects. useState manages component state.</p>",
+      "category": "Learning",
+      "isArchived": true,
+      "isPinned": false,
+      "isDeleted": false,
+      "color": "orange",
+      "date": "2026-11-25T12:00:00.000Z",
+      "createdAt": "2026-11-25T12:00:00.000Z",
+      "updatedAt": "2026-11-25T12:00:00.000Z"
+    },
+    {
+      "id": "7",
+      "title": "Website Design Inspiration",
+      "content": "<p>Explore clean layouts, responsive designs, good typography and accessible colours.</p>",
+      "category": "Ideas",
+      "isArchived": false,
+      "isPinned": false,
+      "isDeleted": false,
+      "color": "#183329",
+      "date": "2026-11-26T09:00:00.000Z",
+      "createdAt": "2026-11-26T09:00:00.000Z",
+      "updatedAt": "2026-11-26T06:53:20.380Z"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
